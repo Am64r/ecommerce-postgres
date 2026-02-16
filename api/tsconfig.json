@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // --- Type Safety ---
+    // "strict" enables a bundle of checks: strictNullChecks, noImplicitAny, etc.
+    // This catches bugs at compile time instead of runtime — worth the extra effort.
+    "strict": true,
+
+    // --- Module System ---
+    // "commonjs" because Node.js + ts-node-dev work most reliably with require().
+    // If you switch to ESM later, change to "nodenext" and add "type": "module" to package.json.
+    "module": "commonjs",
+    "moduleResolution": "node",
+
+    // --- Output ---
+    // Compiled JS goes to dist/ — keeps source tree clean.
+    "outDir": "dist",
+    "rootDir": "src",
+
+    // --- Runtime Target ---
+    // ES2022 gives you top-level await, Object.hasOwn, Array.at() — all supported in Node 18+.
+    "target": "ES2022",
+
+    // --- Developer Experience ---
+    // Source maps let debuggers and stack traces point to your .ts files, not compiled .js.
+    "sourceMap": true,
+
+    // Allows importing CommonJS modules with `import x from 'x'` syntax.
+    "esModuleInterop": true,
+
+    // Prevents issues on case-insensitive file systems (macOS) where
+    // `import './Foo'` and `import './foo'` resolve to the same file.
+    "forceConsistentCasingInFileNames": true,
+
+    // Speeds up compilation by skipping type-checking of declaration files (.d.ts).
+    "skipLibCheck": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

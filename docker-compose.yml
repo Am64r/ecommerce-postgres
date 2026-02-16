@@ -1,0 +1,31 @@
+# docker-compose.yml
+#
+# Why Postgres 16 Alpine?
+#   - Alpine images are ~70MB vs ~400MB for full Debian — faster pulls, smaller footprint.
+#   - Postgres 16 brings performance improvements (parallel FULL/RIGHT joins, better COPY).
+#
+# Why a named volume instead of a bind mount?
+#   - Named volumes are managed by Docker and survive `docker compose down`.
+#   - Bind mounts (./data:/var/lib/...) tie you to a host path and cause permission issues on Linux.
+#   - To truly delete data: `docker compose down -v` (the -v flag removes volumes).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready checks if Postgres accepts connections — no password needed.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pgdata:
